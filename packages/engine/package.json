@@ -1,0 +1,14 @@
+{
+  "name": "@cordon/engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Line of sight engine: occlusion, exposure, sun and route. No DOM.",
+  "license": "MIT",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}

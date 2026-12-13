@@ -4,5 +4,8 @@
   "version": "0.1.0",
   "license": "MIT",
   "description": "Cordon: defensive anti-assassination software. 3D model, line of sight and exposure report.",
-  "workspaces": ["packages/*", "apps/*"]
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  }
 }
