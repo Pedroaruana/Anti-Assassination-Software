@@ -1,26 +1,22 @@
-## What changed
+## O que mudou
 
-<!-- short list of what this PR does -->
+<!-- lista curta do que este PR faz -->
 
-## Why
+## Por que
 
-<!-- the problem or the decision behind it -->
+<!-- o problema ou a decisão por trás -->
 
-## How I checked it
+## Como testei
 
-<!-- commands you ran and what you clicked -->
+<!-- comandos que rodei e onde cliquei -->
 
-- [ ] typecheck passes
-- [ ] tests pass
-- [ ] build passes
+- [ ] typecheck passa
+- [ ] testes passam
+- [ ] build passa
 
-## Screen
+## Antes do merge
 
-<!-- screenshot or short gif if something visible changed, otherwise write "no visual change" -->
-
-## Before merging
-
-- [ ] no `.env`, keys or `node_modules` in the diff
-- [ ] no real personal data in code, seeds or screenshots
-- [ ] still defensive only: no weapon, wind or projectile parameters
-- [ ] keyboard and contrast checked if the screen changed
+- [ ] nenhum `.env`, chave ou `node_modules` no diff
+- [ ] nenhum dado pessoal real no código ou nos dados de exemplo
+- [ ] continua só defensivo: nenhum parâmetro de arma, vento ou projétil
+- [ ] teclado e contraste conferidos se a tela mudou
