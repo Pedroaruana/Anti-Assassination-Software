@@ -6,10 +6,12 @@
   "description": "Line of sight engine: occlusion, exposure, sun and route. No DOM.",
   "license": "MIT",
   "scripts": {
+    "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "typescript": "^5.6.0"
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
   },
   "main": "src/index.ts",
   "types": "src/index.ts",
