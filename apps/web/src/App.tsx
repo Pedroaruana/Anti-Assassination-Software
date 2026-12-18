@@ -1,5 +1,38 @@
+import { lazy, Suspense, useEffect } from 'react'
+import { Route, Routes, useLocation } from 'react-router'
+import { HTML_LANG, useLang, useT } from './lib/i18n'
+import { titleOf } from './lib/routes'
+
+const Home = lazy(() => import('./pages/Home'))
+
+const Fallback = () => <div className="min-h-screen bg-ink-950" aria-busy="true" />
+
+/** Atualiza título e idioma do documento a cada troca de tela. */
+const DocumentEffects = () => {
+  const loc = useLocation()
+  const lang = useLang()
+  const t = useT()
+  useEffect(() => {
+    document.documentElement.lang = HTML_LANG[lang]
+  }, [lang])
+  useEffect(() => {
+    const name = titleOf(loc.pathname)
+    document.title = loc.pathname === '/' ? t('Cordon · Software anti-assassinato: análise de exposição para proteção executiva') : `${t(name || 'Sinal perdido (404)')} · Cordon`
+  }, [loc.pathname, t])
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [loc.pathname])
+  return null
+}
+
 export const App = () => (
-  <main id="conteudo">
-    <h1>Cordon</h1>
-  </main>
+  <>
+    <DocumentEffects />
+    <Suspense fallback={<Fallback />}>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="*" element={<Home />} />
+      </Routes>
+    </Suspense>
+  </>
 )
