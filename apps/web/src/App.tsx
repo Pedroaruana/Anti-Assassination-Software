@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router'
+import { FxProvider, Intro } from './components/Fx'
 import { HTML_LANG, useLang, useT } from './lib/i18n'
 import { titleOf } from './lib/routes'
 
@@ -26,13 +27,14 @@ const DocumentEffects = () => {
 }
 
 export const App = () => (
-  <>
+  <FxProvider>
     <DocumentEffects />
+    <Intro />
     <Suspense fallback={<Fallback />}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="*" element={<Home />} />
       </Routes>
     </Suspense>
-  </>
+  </FxProvider>
 )
