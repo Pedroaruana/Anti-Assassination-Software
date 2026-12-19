@@ -451,3 +451,15 @@
 #cdt.nt .sl {
   transition: none;
 }
+
+.eye-ring { transform-origin: 60px 60px; animation: eye-spin 40s linear infinite; }
+.eye-ring2 { transform-origin: 60px 60px; animation: eye-spin-r 26s linear infinite; }
+.eye-iris { transform-origin: 60px 60px; animation: eye-spin 90s linear infinite; }
+.eye-pupil { transform-origin: 60px 60px; animation: eye-pulse 5s ease-in-out infinite; }
+@keyframes eye-spin { to { transform: rotate(360deg); } }
+@keyframes eye-spin-r { to { transform: rotate(-360deg); } }
+@keyframes eye-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(0.8); } }
+
+.row-hover:hover {
+  background: #0a1722;
+}
