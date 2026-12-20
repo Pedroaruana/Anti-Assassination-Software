@@ -4,6 +4,7 @@ import { FxProvider, Intro } from './components/Fx'
 import { HTML_LANG, useLang, useT } from './lib/i18n'
 import { titleOf } from './lib/routes'
 
+const Landing = lazy(() => import('./pages/Landing'))
 const Home = lazy(() => import('./pages/Home'))
 
 const Fallback = () => <div className="min-h-screen bg-ink-950" aria-busy="true" />
@@ -32,7 +33,7 @@ export const App = () => (
     <Intro />
     <Suspense fallback={<Fallback />}>
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<Landing />} />
         <Route path="*" element={<Home />} />
       </Routes>
     </Suspense>

@@ -463,3 +463,28 @@
 .row-hover:hover {
   background: #0a1722;
 }
+
+.h2 {
+  margin: 0;
+  font: 600 clamp(28px, 3.9vw, 56px) / 0.96 var(--font-display);
+  text-transform: uppercase;
+  text-wrap: balance;
+  letter-spacing: 0.01em;
+}
+.nav a {
+  color: var(--color-fg-3);
+}
+.nav a:hover {
+  color: #fff;
+}
+@keyframes tick {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.tk {
+  display: flex;
+  gap: 56px;
+  white-space: nowrap;
+  width: max-content;
+  animation: tick 70s linear infinite;
+}
