@@ -1,6 +1,7 @@
 import { A } from '../components/Fx'
 import { Brand } from '../components/Brand'
 import { BtnLink, GearLink } from '../components/ui'
+import { CookieNotice } from '../components/CookieNotice'
 import { SiteFooter } from '../components/SiteFooter'
 import { useEngine } from '../engine/useEngine'
 import { Cordon } from '../engine/renderer'
@@ -210,6 +211,7 @@ const Landing = () => {
         </section>
       </main>
       <SiteFooter />
+      <CookieNotice />
     </div>
   )
 }
