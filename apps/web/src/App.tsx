@@ -5,6 +5,7 @@ import { HTML_LANG, useLang, useT } from './lib/i18n'
 import { titleOf } from './lib/routes'
 
 const Landing = lazy(() => import('./pages/Landing'))
+const Engenharia = lazy(() => import('./pages/Engenharia'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 const Fallback = () => <div className="min-h-screen bg-ink-950" aria-busy="true" />
@@ -34,6 +35,7 @@ export const App = () => (
     <Suspense fallback={<Fallback />}>
       <Routes>
         <Route path="/" element={<Landing />} />
+        <Route path="/engenharia" element={<Engenharia />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Suspense>
