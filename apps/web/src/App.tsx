@@ -7,6 +7,7 @@ import { titleOf } from './lib/routes'
 const Landing = lazy(() => import('./pages/Landing'))
 const Engenharia = lazy(() => import('./pages/Engenharia'))
 const Legal = lazy(() => import('./pages/Legal'))
+const Config = lazy(() => import('./pages/Config'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 const Fallback = () => <div className="min-h-screen bg-ink-950" aria-busy="true" />
@@ -38,6 +39,7 @@ export const App = () => (
         <Route path="/" element={<Landing />} />
         <Route path="/engenharia" element={<Engenharia />} />
         <Route path="/legal" element={<Legal />} />
+        <Route path="/config" element={<Config />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Suspense>
