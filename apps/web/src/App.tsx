@@ -11,6 +11,7 @@ const Config = lazy(() => import('./pages/Config'))
 const Acesso = lazy(() => import('./pages/Acesso'))
 const Cadastro = lazy(() => import('./pages/Cadastro'))
 const Casos = lazy(() => import('./pages/Casos'))
+const Local = lazy(() => import('./pages/Local'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 const Fallback = () => <div className="min-h-screen bg-ink-950" aria-busy="true" />
@@ -46,6 +47,7 @@ export const App = () => (
         <Route path="/acesso" element={<Acesso />} />
         <Route path="/cadastro" element={<Cadastro />} />
         <Route path="/casos" element={<Casos />} />
+        <Route path="/local" element={<Local />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Suspense>
