@@ -488,3 +488,54 @@
   width: max-content;
   animation: tick 70s linear infinite;
 }
+
+.tb {
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--color-line-2);
+  margin-left: -1px;
+  font: 500 12px var(--font-mono);
+  font-stretch: semi-condensed;
+  letter-spacing: 0.06em;
+  color: var(--color-fg-3);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.tb:hover {
+  color: #fff;
+}
+.tb[aria-selected="true"] {
+  background: #0b2233;
+  border-color: var(--color-cyan);
+  color: var(--color-fg-hi);
+  position: relative;
+}
+@keyframes ldm {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(260%); }
+}
+.ld {
+  animation: ldm 1.2s ease-in-out infinite;
+}
+
+.ctl {
+  position: relative;
+  min-width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 500 16px var(--font-mono);
+  font-stretch: semi-condensed;
+  color: var(--color-cyan-2);
+  background-color: rgba(4, 10, 16, 0.7);
+  --c: #4fd8ff;
+  background-image: linear-gradient(var(--c), var(--c)), linear-gradient(var(--c), var(--c)), linear-gradient(var(--c), var(--c)), linear-gradient(var(--c), var(--c)), linear-gradient(var(--c), var(--c)), linear-gradient(var(--c), var(--c)), linear-gradient(var(--c), var(--c)), linear-gradient(var(--c), var(--c));
+  background-size: 9px 1px, 1px 9px, 9px 1px, 1px 9px, 9px 1px, 1px 9px, 9px 1px, 1px 9px;
+  background-position: 0 0, 0 0, 100% 0, 100% 0, 0 100%, 0 100%, 100% 100%, 100% 100%;
+  background-repeat: no-repeat;
+}
+.ctl:hover {
+  color: #fff;
+  --c: #cff7ff;
+}
