@@ -38,6 +38,7 @@ const Scan = () => {
   const st = getSettings()
   const [tab, setTab] = useState<'route' | 'hours'>('route')
   const [hour, setHour] = useState(st.hour)
+  const [cmpPos, setCmpPos] = useState(50)
   const [layerOn, setLayerOn] = useState<Record<LayerKey, boolean>>({ rays: true, heat: st.heat, route: true, rings: st.rings, labels: st.labels, cams: st.cams, traffic: st.traffic })
   const [mit, setMit] = useState<Partial<Evaluation> | null>(null)
   const first = useRef(true)
@@ -131,6 +132,7 @@ const Scan = () => {
               </span>
               <span className="m w-24 text-right text-[11px] text-muted">{t(phase)}</span>
             </div>
+            <LedRow label={t('Antes e depois')} on={!!s?.compare} onClick={() => engine?.setCompare(!s?.compare)} border />
           </div>
 
           <div className="flex flex-col">
@@ -198,6 +200,31 @@ const Scan = () => {
                 {cv?.dist ?? 0} m · ALT {cv?.alt ?? 0} m · {t('m · VISADA').replace(/^m · /, '')} {cv?.los ?? 0}%
               </div>
             </div>
+
+            {s?.compare && s.cmp && (
+              <div className="absolute bottom-[18px] left-1/2 flex w-[min(380px,40%)] -translate-x-1/2 flex-col gap-1.5 border border-line-2 bg-ink-900/95 px-3.5 py-2.5 max-md:w-[70%]">
+                <label className="lbl" htmlFor="cmpr">
+                  {t('Arraste para comparar: sem e com as três contramedidas')}
+                </label>
+                <input
+                  id="cmpr"
+                  type="range"
+                  min={4}
+                  max={96}
+                  step={1}
+                  value={cmpPos}
+                  onChange={(e) => {
+                    const v = Number(e.target.value)
+                    setCmpPos(v)
+                    engine?.setComparePos(v / 100)
+                  }}
+                />
+                <div className="m flex justify-between text-[11.5px]">
+                  <span className="text-amber">SEM {s.cmp.before.toFixed(2)}</span>
+                  <span className="text-ok">COM {s.cmp.after.toFixed(2)}</span>
+                </div>
+              </div>
+            )}
 
             {loading && (
               <div role="status" className="absolute inset-0 flex flex-col items-center justify-center gap-3.5 bg-ink-950/80">
