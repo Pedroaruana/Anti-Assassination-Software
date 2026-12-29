@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router'
 import { FxProvider, Intro } from './components/Fx'
+import { SkipLink } from './components/ui'
 import { HTML_LANG, useLang, useT } from './lib/i18n'
 import { titleOf } from './lib/routes'
 
@@ -42,6 +43,7 @@ const DocumentEffects = () => {
 export const App = () => (
   <FxProvider>
     <DocumentEffects />
+    <SkipLink />
     <Intro />
     <Suspense fallback={<Fallback />}>
       <Routes>
