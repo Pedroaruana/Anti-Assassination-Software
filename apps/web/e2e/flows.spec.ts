@@ -3,11 +3,13 @@ import { expect, test } from '@playwright/test'
 test.beforeEach(async ({ page }) => {
   // sem animações; só grava se ainda não houver nada, para o teste de idioma sobreviver ao reload
   await page.addInitScript(() => {
-    if (!window.localStorage.getItem('cordon.settings')) window.localStorage.setItem('cordon.settings', JSON.stringify({ intro: false, motion: false }))
+    if (!window.localStorage.getItem('cordon.settings')) window.localStorage.setItem('cordon.settings', JSON.stringify({ intro: false, motion: false, quality: 'baixa' }))
   })
 })
 
 test('goes from the landing page to the report', async ({ page }) => {
+  // passa por duas cenas 3D desenhadas por software; na máquina do CI cada quadro demora
+  test.slow()
   await page.goto('/')
   await page.getByRole('button', { name: 'Aceitar essenciais' }).click()
   await page.getByRole('link', { name: 'Escolher um local' }).click()
