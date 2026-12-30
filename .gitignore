@@ -166,3 +166,7 @@ PLANO_DE_COMMITS.md
 
 # old prototype, not part of the repo
 site/
+
+# playwright
+test-results/
+playwright-report/
