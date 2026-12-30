@@ -88,7 +88,6 @@ const Fontes = () => {
                 key={c.id}
                 type="button"
                 aria-pressed={i === sel}
-                aria-label={`${t('Miniatura')} ${c.id} ${c.online ? 'ON' : 'OFF'}, ${t(c.name)}`}
                 onClick={() => go(i)}
                 className="flex min-w-0 flex-col border bg-ink-900"
                 style={{ borderColor: i === sel ? '#4FD8FF' : '#12283A' }}
@@ -100,6 +99,7 @@ const Fontes = () => {
                   <span style={{ color: i === sel ? '#4FD8FF' : '#9DBBCD' }}>{c.id}</span>
                   <span style={{ color: c.online ? '#5CE0A4' : '#FFB547' }}>{c.online ? 'ON' : 'OFF'}</span>
                 </span>
+                <span className="sr">{t(c.name)}</span>
               </button>
             ))}
           </div>
