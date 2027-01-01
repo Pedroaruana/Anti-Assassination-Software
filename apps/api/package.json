@@ -7,7 +7,9 @@
   "scripts": {
     "dev": "wrangler dev",
     "build": "wrangler deploy --dry-run --outdir dist",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "db:migrate": "wrangler d1 migrations apply cordon --local",
+    "db:seed": "wrangler d1 execute cordon --local --file seed.sql"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261229.1",
